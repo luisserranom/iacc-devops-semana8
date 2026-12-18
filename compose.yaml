@@ -1,0 +1,38 @@
+
+services:
+  # Portal web estático AgendaTurnos
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: agendaturnos:local
+    container_name: agendaturnos-web
+
+    # Puerto del computador : puerto del contenedor
+    ports:
+      - "8080:80"
+
+    # Comprobar que la página de verificación responde
+    # y contiene el marcador definido para el servicio.
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -qO- http://127.0.0.1/verificacion.html | grep -q SERVICIO_OK"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+    # Límites de recursos para el entorno simulado
+    mem_limit: 256m
+    cpus: 0.50
+
+    # Rotación para evitar crecimiento indefinido de logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    restart: unless-stopped

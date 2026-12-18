@@ -1,0 +1,16 @@
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Variables y credenciales locales
+.env
+.env.*
+
+# Archivos temporales del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Evidencias locales
+evidencias/*
+!evidencias/.gitkeep
